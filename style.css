@@ -1,0 +1,750 @@
+/* ==========================================================
+   Our Book Fair - style.css
+   1. variables   2. base   3. layout   4. header/nav
+   5. buttons     6. cards/grid   7. forms   8. cart
+   9. tables/misc 10. footer   11. responsive   12. print
+   ========================================================== */
+
+/* ---------- 1. variables (change colors here only) ---------- */
+:root {
+  --navy: #1f3a5f;
+  --navy-dark: #16304f;
+  --blue: #284b7a;
+  --gold: #f2b84b;
+  --gold-dark: #e0a533;
+  --bg: #f6f4ef;
+  --white: #fff;
+  --border: #e3ddd0;
+  --text: #222;
+  --muted: #666;
+  --danger: #b3261e;
+  --success: #2e7d32;
+  --radius: 8px;
+}
+
+/* ---------- 2. base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* form controls do not inherit the font by default (Safari/Firefox) */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p a {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* skip link: only visible when you tab to it */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 8px 14px;
+  z-index: 20;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- 3. layout ---------- */
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 40px 0;
+}
+
+.section h1,
+.section h2 {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.section h1 + p,
+.section h1 + .toolbar {
+  margin-bottom: 20px;
+}
+
+.section h2.spaced {
+  margin-top: 35px;
+}
+
+.intro {
+  margin-bottom: 25px;
+  max-width: 700px;
+}
+
+.info-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.info-box {
+  flex: 1;
+  min-width: 220px;
+  background: var(--white);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.info-box h3 {
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.info-box .btn {
+  margin-top: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- 4. header / navbar ---------- */
+.site-header {
+  background: var(--navy);
+  color: var(--white);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.nav > .logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+#menu {
+  display: flex;
+  gap: 20px;
+}
+
+#menu a {
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+#menu a:hover,
+#menu a.active {
+  border-bottom-color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--white);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  background: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: 70px 0;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  margin-bottom: 20px;
+}
+
+.hero .dates {
+  font-weight: bold;
+  color: var(--gold);
+}
+
+/* ---------- 5. buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.btn:hover {
+  background: var(--gold-dark);
+}
+
+.btn.secondary {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn.secondary:hover {
+  background: var(--navy-dark);
+}
+
+/* ---------- 6. cards / grid / filters ---------- */
+.toolbar {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar .field {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filters button {
+  background: var(--white);
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  background: #e8edf4;
+}
+
+.filters button.active {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cover {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  text-align: center;
+  color: var(--white);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.cover.novels   { background: #8c3b3b; }
+.cover.science  { background: #2f6f73; }
+.cover.children { background: #a35f14; }
+.cover.school   { background: #5a4a8a; }
+
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 1.05rem;
+}
+
+.card-body .author {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-body .category {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.card-body .price {
+  margin: 8px 0 12px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.card-body .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* numbered steps on the home page */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  max-width: 700px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.steps > li {
+  counter-increment: step;
+  padding: 14px 16px 14px 60px;
+  position: relative;
+}
+
+.steps > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  line-height: 30px;
+  font-weight: bold;
+}
+
+/* ---------- 7. forms ---------- */
+form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  max-width: 600px;
+}
+
+fieldset {
+  border: none;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #999;
+  border-radius: 5px;
+  background: var(--white);
+}
+
+.field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* the red border shows only after the user pressed the submit button */
+.was-validated input:invalid,
+.was-validated textarea:invalid {
+  border-color: var(--danger);
+  background: #fdf3f2;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.radio-group label {
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.radio-group input {
+  width: auto;
+}
+
+.form-success {
+  margin-top: 14px;
+  color: var(--success);
+  font-weight: bold;
+}
+
+/* ---------- 8. cart / checkout ---------- */
+.cart-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.cart-item h3 {
+  font-size: 1.05rem;
+}
+
+.cart-item p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.qty button:hover {
+  background: #e8edf4;
+}
+
+.remove {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+.cart-summary {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  max-width: 600px;
+  text-align: left;
+}
+
+.cart-summary .total {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.center-box {
+  text-align: center;
+  padding: 50px 0;
+}
+
+.center-box h1 {
+  margin-bottom: 12px;
+}
+
+.center-box p {
+  margin-bottom: 8px;
+}
+
+.center-box .cart-summary {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.order-number {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+/* ---------- 9. tables / map ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.events-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.events-table caption {
+  text-align: left;
+  font-weight: bold;
+  color: var(--navy);
+  padding-bottom: 8px;
+}
+
+.events-table th,
+.events-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.events-table thead th {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.events-table tbody tr:nth-child(even) {
+  background: #faf8f3;
+}
+
+.events-table tbody tr:hover {
+  background: #fdf1d8;
+}
+
+.map-box {
+  height: 300px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- 10. footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 18px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 8px;
+}
+
+.footer-links > li > a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 11. responsive ---------- */
+/* tablet */
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  #menu {
+    gap: 14px;
+    font-size: 0.95rem;
+  }
+}
+
+/* phone: menu becomes a dropdown */
+@media (max-width: 700px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  #menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 4%;
+  }
+
+  #menu.open {
+    display: flex;
+  }
+
+  #menu a {
+    padding: 10px 0;
+  }
+
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar .field {
+    max-width: none;
+  }
+}
+
+/* small phones */
+@media (max-width: 480px) {
+  .section {
+    padding: 28px 0;
+  }
+
+  form {
+    padding: 16px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .cover {
+    height: 120px;
+    font-size: 0.95rem;
+  }
+
+  .events-table th,
+  .events-table td {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    transition: none;
+  }
+}
+
+/* ---------- 12. print ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .btn,
+  .skip-link {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+
+/* ---------- 13. validation messages ---------- */
+.field .error { display: block; color: var(--danger); margin-top: 4px; }
+.field [aria-invalid="true"] { border-color: var(--danger); background: #fdf3f2; }

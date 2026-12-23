@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your cart: change quantities, choose delivery or pick-up and go to checkout." />
+  <title>Cart | Our Book Fair</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- header + navbar -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Our Book Fair</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+      <nav id="menu" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="request.html">Book Request</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- page content -->
+  <main id="main">
+
+    <section class="section">
+      <div class="container">
+        <h1>Your Cart</h1>
+        <div id="cart-items" aria-live="polite"></div>
+        <noscript><p class="note">Please turn on JavaScript to use the cart.</p></noscript>
+
+        <div class="cart-summary">
+          <p class="total" id="cart-total">Total: 0 EGP</p>
+          <p class="note hidden" id="pending-note">Requested books are not included in the total. The fair will confirm their price by phone.</p>
+
+          <fieldset class="field">
+            <legend>Delivery or pick-up</legend>
+            <div class="radio-group">
+              <label><input type="radio" name="method" value="delivery" checked="checked" /> Delivery</label>
+              <label><input type="radio" name="method" value="pickup" /> Pick-up from the fair</label>
+            </div>
+          </fieldset>
+
+          <button type="button" class="btn" id="checkout-btn">Checkout</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="request.html">Book Request</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p>Our Book Fair - Network and Web Programming (CNC111), Phase 1</p>
+    </div>
+  </footer>
+
+  <script src="validate.js"></script>
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

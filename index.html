@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse books, see the events program and order online from Our Book Fair." />
+  <title>Home | Our Book Fair</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- header + navbar -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Our Book Fair</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+      <nav id="menu" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="request.html">Book Request</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- page content -->
+  <main id="main">
+
+    <!-- hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Welcome to Our Book Fair</h1>
+        <p class="dates">Open daily from 10 AM to 10 PM</p>
+        <p>Browse books, order online and find everything about the fair in one place.</p>
+        <a href="books.html" class="btn">Browse Books</a>
+      </div>
+    </section>
+
+    <!-- featured books (filled by script.js) -->
+    <section class="section">
+      <div class="container">
+        <h2>Featured Books</h2>
+        <div class="grid" id="featured-grid"></div>
+        <noscript><p class="note">Please turn on JavaScript to see the books.</p></noscript>
+      </div>
+    </section>
+
+    <!-- how ordering works -->
+    <section class="section">
+      <div class="container">
+        <h2>How to Order</h2>
+        <ol class="steps">
+          <li><strong>Pick your books.</strong> Use the Books page and press "Add to Cart".</li>
+          <li><strong>Check your cart.</strong> Change the quantities and choose delivery or pick-up.</li>
+          <li><strong>Confirm the order.</strong> Fill in your name and phone, then pay in cash.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- info boxes -->
+    <section class="section">
+      <div class="container">
+        <div class="info-row">
+          <div class="info-box">
+            <h3>Opening Hours</h3>
+            <p>Every day, 10 AM to 10 PM</p>
+          </div>
+          <div class="info-box">
+            <h3>Can't find a book?</h3>
+            <p>Send us a request and we will contact you.</p>
+            <a href="request.html" class="btn secondary">Request a Book</a>
+          </div>
+          <div class="info-box">
+            <h3>Payment</h3>
+            <p>Cash on delivery or at pick-up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="request.html">Book Request</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p>Our Book Fair - Network and Web Programming (CNC111), Phase 1</p>
+    </div>
+  </footer>
+
+  <script src="validate.js"></script>
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

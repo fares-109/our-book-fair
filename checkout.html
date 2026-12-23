@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enter your details to confirm your order." />
+  <title>Checkout | Our Book Fair</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- header + navbar -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Our Book Fair</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+      <nav id="menu" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="request.html">Book Request</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- page content -->
+  <main id="main">
+
+    <section class="section">
+      <div class="container">
+        <h1>Checkout</h1>
+
+        <div class="cart-summary">
+          <div id="summary"></div>
+          <p class="note">Method: <span id="method-text"></span></p>
+        </div>
+
+        <form id="checkout-form" novalidate="novalidate">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required="required" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}" title="Enter an 11 digit phone number that starts with 01" required="required" />
+          </div>
+
+          <div class="field" id="address-field">
+            <label for="address">Delivery address</label>
+            <input type="text" id="address" name="address" autocomplete="street-address" />
+          </div>
+
+          <div class="field" id="pickup-field">
+            <label for="pickup-day">Pick-up day</label>
+            <select id="pickup-day" name="pickup-day">
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+              <option>Monday</option>
+            </select>
+          </div>
+
+          <p class="note">Payment is in cash when you receive or pick up your books.</p>
+
+          <button type="submit" class="btn">Confirm Order</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="request.html">Book Request</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p>Our Book Fair - Network and Web Programming (CNC111), Phase 1</p>
+    </div>
+  </footer>
+
+  <script src="validate.js"></script>
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phone, address, opening hours and a contact form for Our Book Fair." />
+  <title>Contact | Our Book Fair</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- header + navbar -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Our Book Fair</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+      <nav id="menu" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="request.html">Book Request</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- page content -->
+  <main id="main">
+
+    <section class="section">
+      <div class="container">
+        <h1>Contact</h1>
+
+        <div class="info-row">
+          <div class="info-box">
+            <h3>Phone</h3>
+            <p><a href="tel:01000000000">01000000000</a></p>
+          </div>
+          <div class="info-box">
+            <h3>Address</h3>
+            <address>Cairo, Egypt</address>
+          </div>
+          <div class="info-box">
+            <h3>Opening Hours</h3>
+            <p>Every day, 10 AM to 10 PM</p>
+          </div>
+          <div class="info-box">
+            <h3>Social Media</h3>
+            <p>Facebook - Instagram</p>
+          </div>
+        </div>
+
+        <h2 class="spaced">Send us a message</h2>
+        <form id="contact-form" novalidate="novalidate">
+          <div class="field">
+            <label for="contact-name">Your name</label>
+            <input type="text" id="contact-name" name="name" autocomplete="name" required="required" />
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" name="email" autocomplete="email" required="required" />
+          </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" minlength="10" maxlength="500" required="required"></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-success hidden" id="contact-success" role="status"></p>
+        </form>
+
+        <h2 class="spaced">Find us</h2>
+        <div class="map-box">
+          <iframe title="Map showing the fair location in Cairo" loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=31.20%2C30.02%2C31.28%2C30.07&amp;layer=mapnik"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="request.html">Book Request</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p>Our Book Fair - Network and Web Programming (CNC111), Phase 1</p>
+    </div>
+  </footer>
+
+  <script src="validate.js"></script>
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
